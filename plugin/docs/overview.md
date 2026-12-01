@@ -23,7 +23,14 @@ See LICENSE, NOTICE and TRADEMARKS.md for licensing and attribution.
 3. Configure `{ "subdomain": "your-account" }`. This must be one lowercase DNS
    label, without scheme, suffix, path or port. Optional `timeoutMs` bounds
    requests. Secrets belong in credentials, not configuration.
-4. Call `zendesk.testConnection({})` to inspect the authenticated user. Role and
+4. In an OrgSDK action, run the connection check.
+
+   ```ts
+   // See which Zendesk user is connected.
+   return await zendesk.testConnection({});
+   ```
+
+   Role and
    endpoint permissions still determine which tickets and comments are visible.
 
 The fixed account host and attached credential determine access. No arbitrary
